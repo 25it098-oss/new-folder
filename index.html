@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donation Matching System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #c62828;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #c62828;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b71c1c;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f5e9;
+      border-left: 5px solid #2e7d32;
+      font-size: 18px;
+      display: none;
+    }
+    .error {
+      background: #ffebee;
+      border-left: 5px solid #c62828;
+    }
+  </style>
+</head>
+<body>
+  <header>Blood Donation Compatibility Checker</header>
+
+  <div class="container">
+    <label for="donor">Donor Blood Group:</label>
+    <select id="donor">
+      <option value="">Select</option>
+      <option>O-</option>
+      <option>O+</option>
+      <option>A-</option>
+      <option>A+</option>
+      <option>B-</option>
+      <option>B+</option>
+      <option>AB-</option>
+      <option>AB+</option>
+    </select>
+
+    <label for="receiver">Receiver Blood Group:</label>
+    <select id="receiver">
+      <option value="">Select</option>
+      <option>O-</option>
+      <option>O+</option>
+      <option>A-</option>
+      <option>A+</option>
+      <option>B-</option>
+      <option>B+</option>
+      <option>AB-</option>
+      <option>AB+</option>
+    </select>
+
+    <label for="age">Donor Age:</label>
+    <input type="number" id="age" placeholder="Enter age (18-60)" />
+
+    <button onclick="checkCompatibility()">Check Compatibility</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const compatibility = {
+      "O-": ["O-","O+","A-","A+","B-","B+","AB-","AB+"],
+      "O+": ["O+","A+","B+","AB+"],
+      "A-": ["A-","A+","AB-","AB+"],
+      "A+": ["A+","AB+"],
+      "B-": ["B-","B+","AB-","AB+"],
+      "B+": ["B+","AB+"],
+      "AB-": ["AB-","AB+"],
+      "AB+": ["AB+"],
+    };
+
+    function checkCompatibility() {
+      const donor = document.getElementById('donor').value;
+      const receiver = document.getElementById('receiver').value;
+      const age = parseInt(document.getElementById('age').value);
+      const resultBox = document.getElementById('result');
+
+      if (!donor || !receiver || !age) {
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.innerText = "⚠️ Please fill all fields correctly.";
+        return;
+      }
+
+      if (age < 18 || age > 60) {
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.innerText = "❌ Donor age must be between 18 and 60.";
+        return;
+      }
+
+      resultBox.style.display = 'block';
+      resultBox.classList.remove('error');
+
+      if (compatibility[donor].includes(receiver)) {
+        resultBox.innerText = "✔️ Compatible! Donor can donate to Receiver.";
+      } else {
+        resultBox.classList.add('error');
+        resultBox.innerText = "❌ Not Compatible! Donor cannot donate to Receiver.";
+      }
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donation Matching System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #c62828;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #c62828;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b71c1c;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f5e9;
+      border-left: 5px solid #2e7d32;
+      font-size: 18px;
+      display: none;
+    }
+    .error {
+      background: #ffebee;
+      border-left: 5px solid #c62828;
+    }
+  </style>
+</head>
+<body>
+  <div id="loginPage" class="container" style="display:block; margin-top:40px;">
+    <h2 style="text-align:center; color:#c62828;">Login</h2>
+    <label>Username:</label>
+    <input type="text" id="username" placeholder="Enter username" />
+
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter password" />
+
+    <button onclick="loginUser()">Login</button>
+  </div>
+
+  <div id="mainPage" style="display:none;">
+  <header>Blood Donation Compatibility Checker</header>
+
+  <div class="container">
+    <label for="donor">Donor Blood Group:</label>
+    <select id="donor">
+      <option value="">Select</option>
+      <option>O-</option>
+      <option>O+</option>
+      <option>A-</option>
+      <option>A+</option>
+      <option>B-</option>
+      <option>B+</option>
+      <option>AB-</option>
+      <option>AB+</option>
+    </select>
+
+    <label for="receiver">Receiver Blood Group:</label>
+    <select id="receiver">
+      <option value="">Select</option>
+      <option>O-</option>
+      <option>O+</option>
+      <option>A-</option>
+      <option>A+</option>
+      <option>B-</option>
+      <option>B+</option>
+      <option>AB-</option>
+      <option>AB+</option>
+    </select>
+
+    <label for="age">Donor Age:</label>
+    <input type="number" id="age" placeholder="Enter age (18-60)" />
+
+    <button onclick="checkCompatibility()">Check Compatibility</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const compatibility = {
+      "O-": ["O-","O+","A-","A+","B-","B+","AB-","AB+"],
+      "O+": ["O+","A+","B+","AB+"],
+      "A-": ["A-","A+","AB-","AB+"],
+      "A+": ["A+","AB+"],
+      "B-": ["B-","B+","AB-","AB+"],
+      "B+": ["B+","AB+"],
+      "AB-": ["AB-","AB+"],
+      "AB+": ["AB+"],
+    };
+
+    function checkCompatibility() {
+      const donor = document.getElementById('donor').value;
+      const receiver = document.getElementById('receiver').value;
+      const age = parseInt(document.getElementById('age').value);
+      const resultBox = document.getElementById('result');
+
+      if (!donor || !receiver || !age) {
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.innerText = "⚠️ Please fill all fields correctly.";
+        return;
+      }
+
+      if (age < 18 || age > 60) {
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.innerText = "❌ Donor age must be between 18 and 60.";
+        return;
+      }
+
+      resultBox.style.display = 'block';
+      resultBox.classList.remove('error');
+
+      if (compatibility[donor].includes(receiver)) {
+        resultBox.innerText = "✔️ Compatible! Donor can donate to Receiver.";
+      } else {
+        resultBox.classList.add('error');
+        resultBox.innerText = "❌ Not Compatible! Donor cannot donate to Receiver.";
+      }
+    }
+      function loginUser() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === "admin" && pass === "1234") {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('mainPage').style.display = 'block';
+      } else {
+        alert("Incorrect username or password!");
+      }
+    }
+  </script>
+</body>
+</html>
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/login")
+public class LoginServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String user = request.getParameter("username");
+        String pass = request.getParameter("password");
+
+        // Simple backend login
+        if (user.equals("admin") && pass.equals("1234")) {
+
+            // Store login session
+            HttpSession session = request.getSession();
+            session.setAttribute("username", user);
+
+            // Redirect to donor page
+            response.sendRedirect("donor.jsp");
+
+        } else {
+            response.getWriter().println("Invalid Username or Password!");
+        }
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donation Matching System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #c62828;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #c62828;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b71c1c;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f5e9;
+      border-left: 5px solid #2e7d32;
+      font-size: 18px;
+      display: none;
+    }
+    .error {
+      background: #ffebee;
+      border-left: 5px solid #c62828;
+    }
+  </style>
+</head>
+<body>
+  <div id="loginPage" class="container" style="display:block; margin-top:40px;">
+    <h2 style="text-align:center; color:#c62828;">Login</h2>
+    <label>Username:</label>
+    <input type="text" id="username" placeholder="Enter username" />
+
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter password" />
+
+    <button onclick="loginUser()">Login</button>
+  </div>
+
+  <div id="mainPage" style="display:none;">
+  <header>Blood Donation Compatibility Checker</header>
+
+  <div class="container">
+    <label for="donor">Donor Blood Group:</label>
+    <select id="donor">
+      <option value="">Select</option>
+      <option>O-</option>
+      <option>O+</option>
+      <option>A-</option>
+      <option>A+</option>
+      <option>B-</option>
+      <option>B+</option>
+      <option>AB-</option>
+      <option>AB+</option>
+    </select>
+
+    <label for="receiver">Receiver Blood Group:</label>
+    <select id="receiver">
+      <option value="">Select</option>
+      <option>O-</option>
+      <option>O+</option>
+      <option>A-</option>
+      <option>A+</option>
+      <option>B-</option>
+      <option>B+</option>
+      <option>AB-</option>
+      <option>AB+</option>
+    </select>
+
+    <label for="age">Donor Age:</label>
+    <input type="number" id="age" placeholder="Enter age (18-60)" />
+
+    <button onclick="checkCompatibility()">Check Compatibility</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const compatibility = {
+      "O-": ["O-","O+","A-","A+","B-","B+","AB-","AB+"],
+      "O+": ["O+","A+","B+","AB+"],
+      "A-": ["A-","A+","AB-","AB+"],
+      "A+": ["A+","AB+"],
+      "B-": ["B-","B+","AB-","AB+"],
+      "B+": ["B+","AB+"],
+      "AB-": ["AB-","AB+"],
+      "AB+": ["AB+"],
+    };
+
+    function checkCompatibility() {
+      const donor = document.getElementById('donor').value;
+      const receiver = document.getElementById('receiver').value;
+      const age = parseInt(document.getElementById('age').value);
+      const resultBox = document.getElementById('result');
+
+      if (!donor || !receiver || !age) {
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.innerText = "⚠️ Please fill all fields correctly.";
+        return;
+      }
+
+      if (age < 18 || age > 60) {
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.innerText = "❌ Donor age must be between 18 and 60.";
+        return;
+      }
+
+      resultBox.style.display = 'block';
+      resultBox.classList.remove('error');
+
+      if (compatibility[donor].includes(receiver)) {
+        resultBox.innerText = "✔️ Compatible! Donor can donate to Receiver.";
+      } else {
+        resultBox.classList.add('error');
+        resultBox.innerText = "❌ Not Compatible! Donor cannot donate to Receiver.";
+      }
+    }
+      function loginUser() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === "admin" && pass === "1234") {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('mainPage').style.display = 'block';
+      } else {
+        alert("Incorrect username or password!");
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+<!-- ============== ADDITIONAL BACKEND FILES & SETUP (MySQL + Java Servlets) ============== -->
+
+# Project structure (updated)
+
+```
+BloodDonationApp/
+ ├── src/
+ │    ├── com.example.util/
+ │    │     └── DBUtil.java
+ │    ├── com.example.dao/
+ │    │     ├── UserDAO.java
+ │    │     └── DonorDAO.java
+ │    ├── com.example.model/
+ │    │     ├── User.java
+ │    │     └── Donor.java
+ │    ├── com.example.servlet/
+ │    │     ├── LoginServlet.java
+ │    │     ├── LogoutServlet.java
+ │    │     ├── DonorServlet.java
+ │    │     └── AdminDashboardServlet.java
+ │    └── com.example.util/
+ │          └── DonorCompatibility.java
+ ├── WebContent/
+ │    ├── login.jsp
+ │    ├── donor.jsp
+ │    ├── admin.jsp
+ │    └── WEB-INF/
+ │         └── web.xml
+ └── sql/
+       └── schema.sql
+```
+
+---
+
+## SQL schema (sql/schema.sql)
+
+```sql
+CREATE DATABASE blood_donation_db;
+USE blood_donation_db;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'donor',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE donors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  age INT NOT NULL,
+  blood_group VARCHAR(5) NOT NULL,
+  phone VARCHAR(20),
+  city VARCHAR(100),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Example: insert admin user. Password hashed with BCrypt (example hash shown for password 'admin123')
+INSERT INTO users (username, password_hash, role) VALUES
+('admin', '$2a$12$e0NRQmY6MJ6uQ6JkZq1RRe1n8hB8Gd3lQ/9Y2Gf0Gkq5bYw1qA0b6', 'admin');
+```
+
+> Note: the password hash above is just an example. Generate your own using the password-hashing code included below.
+
+---
+
+## 1) DB Utility: `DBUtil.java`
+
+```java
+package com.example.util;
+
+import java.sql.*;
+
+public class DBUtil {
+    private static final String URL = "jdbc:mysql://localhost:3306/blood_donation_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+    private static final String USER = "root"; // change to your DB user
+    private static final String PASS = "rootpassword"; // change to your DB password
+
+    static {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASS);
+    }
+}
+```
+
+---
+
+## 2) User DAO: `UserDAO.java`
+
+```java
+package com.example.dao;
+
+import com.example.model.User;
+import com.example.util.DBUtil;
+import java.sql.*;
+
+public class UserDAO {
+    public User findByUsername(String username) throws SQLException {
+        String sql = "SELECT id, username, password_hash, role FROM users WHERE username = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    User u = new User();
+                    u.setId(rs.getInt("id"));
+                    u.setUsername(rs.getString("username"));
+                    u.setPasswordHash(rs.getString("password_hash"));
+                    u.setRole(rs.getString("role"));
+                    return u;
+                }
+            }
+        }
+        return null;
+    }
+}
+```
+
+---
+
+## 3) Donor DAO: `DonorDAO.java`
+
+```java
+package com.example.dao;
+
+import com.example.model.Donor;
+import com.example.util.DBUtil;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DonorDAO {
+    public void save(Donor d) throws SQLException {
+        String sql = "INSERT INTO donors (name, age, blood_group, phone, city) VALUES (?,?,?,?,?)";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, d.getName());
+            ps.setInt(2, d.getAge());
+            ps.setString(3, d.getBloodGroup());
+            ps.setString(4, d.getPhone());
+            ps.setString(5, d.getCity());
+            ps.executeUpdate();
+        }
+    }
+
+    public List<Donor> findAll() throws SQLException {
+        String sql = "SELECT * FROM donors ORDER BY created_at DESC";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Donor> list = new ArrayList<>();
+                while (rs.next()) {
+                    Donor d = new Donor();
+                    d.setId(rs.getInt("id"));
+                    d.setName(rs.getString("name"));
+                    d.setAge(rs.getInt("age"));
+                    d.setBloodGroup(rs.getString("blood_group"));
+                    d.setPhone(rs.getString("phone"));
+                    d.setCity(rs.getString("city"));
+                    list.add(d);
+                }
+                return list;
+            }
+        }
+    }
+}
+```
+
+---
+
+## 4) Model classes: `User.java`, `Donor.java`
+
+```java
+package com.example.model;
+public class User {
+    private int id;
+    private String username;
+    private String passwordHash;
+    private String role;
+    // getters and setters
+}
+
+package com.example.model;
+public class Donor {
+    private int id;
+    private String name;
+    private int age;
+    private String bloodGroup;
+    private String phone;
+    private String city;
+    // getters and setters
+}
+```
+
+---
+
+## 5) Secure Login Servlet (uses BCrypt): `LoginServlet.java`
+
+```java
+package com.example.servlet;
+
+import com.example.dao.UserDAO;
+import com.example.model.User;
+import org.mindrot.jbcrypt.BCrypt; // jBCrypt library
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+
+@WebServlet("/login")
+public class LoginServlet extends HttpServlet {
+    private UserDAO userDAO = new UserDAO();
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String user = request.getParameter("username");
+        String pass = request.getParameter("password");
+
+        try {
+            User u = userDAO.findByUsername(user);
+            if (u != null && BCrypt.checkpw(pass, u.getPasswordHash())) {
+                HttpSession session = request.getSession();
+                session.setAttribute("username", u.getUsername());
+                session.setAttribute("role", u.getRole());
+                response.sendRedirect("donor.jsp");
+            } else {
+                request.setAttribute("error", "Invalid username or password");
+                request.getRequestDispatcher("login.jsp").forward(request, response);
+            }
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
+    }
+}
+```
+
+> **Dependency:** Add jBCrypt jar (or Maven dependency) to the project to use BCrypt for hashing/verification.
+
+---
+
+## 6) Logout Servlet: `LogoutServlet.java`
+
+```java
+package com.example.servlet;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+
+@WebServlet("/logout")
+public class LogoutServlet extends javax.servlet.http.HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        HttpSession session = req.getSession(false);
+        if (session != null) session.invalidate();
+        resp.sendRedirect("login.jsp");
+    }
+}
+```
+
+---
+
+## 7) Donor Servlet (save donor to DB): `DonorServlet.java`
+
+```java
+package com.example.servlet;
+
+import com.example.dao.DonorDAO;
+import com.example.model.Donor;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import javax.servlet.ServletException;
+import java.io.IOException;
+
+@WebServlet("/saveDonor")
+public class DonorServlet extends javax.servlet.http.HttpServlet {
+    private DonorDAO dao = new DonorDAO();
+
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String name = req.getParameter("name");
+        int age = Integer.parseInt(req.getParameter("age"));
+        String blood = req.getParameter("blood_group");
+        String phone = req.getParameter("phone");
+        String city = req.getParameter("city");
+
+        Donor d = new Donor();
+        d.setName(name); d.setAge(age); d.setBloodGroup(blood); d.setPhone(phone); d.setCity(city);
+        try {
+            dao.save(d);
+            resp.sendRedirect("donor.jsp?saved=1");
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
+    }
+}
+```
+
+---
+
+## 8) Donor compatibility logic in Java: `DonorCompatibility.java`
+
+```java
+package com.example.util;
+
+import java.util.*;
+
+public class DonorCompatibility {
+    private static final Map<String, List<String>> compatibility = new HashMap<>();
+    static {
+        compatibility.put("O-", Arrays.asList("O-","O+","A-","A+","B-","B+","AB-","AB+"));
+        compatibility.put("O+", Arrays.asList("O+","A+","B+","AB+"));
+        compatibility.put("A-", Arrays.asList("A-","A+","AB-","AB+"));
+        compatibility.put("A+", Arrays.asList("A+","AB+"));
+        compatibility.put("B-", Arrays.asList("B-","B+","AB-","AB+"));
+        compatibility.put("B+", Arrays.asList("B+","AB+"));
+        compatibility.put("AB-", Arrays.asList("AB-","AB+"));
+        compatibility.put("AB+", Arrays.asList("AB+"));
+    }
+
+    public static boolean canDonate(String donor, String receiver) {
+        List<String> list = compatibility.get(donor);
+        return list != null && list.contains(receiver);
+    }
+}
+```
+
+---
+
+## 9) Admin Dashboard servlet & JSP
+
+- `AdminDashboardServlet.java` will fetch all donors via `DonorDAO.findAll()` and forward to `admin.jsp` which lists donors and allows simple actions (delete, filter).
+
+---
+
+## 10) web.xml updates
+
+Add servlet mappings for `LoginServlet`, `LogoutServlet`, `DonorServlet`, `AdminDashboardServlet` (if not using annotations).
+
+---
+
+## 11) Libraries / JARs to add
+
+- MySQL Connector/J (mysql-connector-java)
+- jBCrypt (org.mindrot:jbcrypt) or another BCrypt implementation
+
+If you use Maven, add dependencies for both.
+
+---
+
+## 12) How to generate BCrypt password for SQL insert (helper Java snippet)
+
+```java
+import org.mindrot.jbcrypt.BCrypt;
+public class HashGen {
+    public static void main(String[] args) {
+        String pass = "admin123"; // change
+        String hashed = BCrypt.hashpw(pass, BCrypt.gensalt(12));
+        System.out.println(hashed);
+    }
+}
+```
+
+---
+
+# How to run (summary)
+
+1. Create the database using `sql/schema.sql`.
+2. Add MySQL connector and jBCrypt jars to your project's `WEB-INF/lib` (or use Maven). 
+3. Update `DBUtil.java` with your DB username/password.
+4. Build WAR and deploy to Tomcat.
+5. Visit `http://localhost:8080/YourApp/login.jsp`.
+
+
+<!-- end of appended backend instructions -->
